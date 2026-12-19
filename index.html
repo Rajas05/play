@@ -20,7 +20,7 @@
 <meta name="description" content="Can you do my job? Eight quick games from Rajas Belsare's work in e-commerce and operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
 <style>
 /* Layout: page = an ops floor (theme-aware). Games run in one dark, illustrated console (single look, fixed colours). Tape yellow is the loud colour; four country colours code the games. */
 :root{
@@ -500,24 +500,49 @@ footer.base{padding-block:20px 36px;color:var(--muted);display:flex;justify-cont
 .vsr b{font-family:var(--display);font-size:15px;color:var(--sink)}.vsr .w{color:var(--sgood)}.vsr .l{color:var(--tape)}
 .lesson{margin:12px 0 4px;padding:12px 14px;border-left:4px solid var(--tape);background:var(--scr3);border-radius:4px;font-size:15px;line-height:1.45}
 .lesson .lbl{display:block;color:var(--tape);margin-bottom:4px}
+
+/* ===== UI pass (draft) ===== */
+::selection{background:var(--tape);color:var(--on-tape)}
+.head{align-items:center}
+.btn.ghost{box-shadow:none;cursor:pointer}
+.btn{min-height:44px;justify-content:center}.modes button{min-height:40px}.sbtn{min-height:40px}
+.topbar{font-size:15px;color:var(--muted)}.who2 b{color:var(--ink);font-weight:600;margin-right:10px}
+.hi-sub{font-size:15px;margin-top:6px}
+h1{font-size:clamp(46px,6.3vw,96px);line-height:.88;text-wrap:balance}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.prog{margin:0;font-size:15px;color:var(--muted)}.prog b{font-family:var(--display);font-size:26px;color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.badgebtn{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;min-height:44px;border-style:dashed}
+.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.shift{flex-direction:row;align-items:center;gap:12px;padding:14px 14px;min-height:72px}
+.shift svg{flex:none;width:26px;height:26px}.shift .name{font-size:16px}
+.shift .meta{display:block;font-size:13px;letter-spacing:0;text-transform:none;margin-top:3px;font-family:var(--body)}
+.shift .tx{display:flex;flex-direction:column;min-width:0}
+@media (max-width:1100px){.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.shift{flex:none}}
+@media (max-width:760px){.board{grid-template-columns:1fr 1fr;gap:8px}.shift{padding:10px 12px;min-height:58px;gap:10px}.shift .name{font-size:14.5px}.shift .meta{display:none}.shift svg{width:22px;height:22px}}
+.chip.hot{border-color:var(--sline)}.chip.hot b{color:var(--tape)}
+.contact h2 .hq{display:block;font-size:.42em;letter-spacing:0;color:var(--muted);margin-bottom:.25em}
+.line .mono{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:13px}
+footer.base{font-size:14px}
+.lesson{border-left:0;background:#FFE27A;color:#13202A;border-radius:2px;rotate:-1deg;padding:14px 16px 16px;box-shadow:0 2px 0 rgba(0,0,0,.25);font-family:"Kalam",var(--body);font-size:19px;line-height:1.3;max-width:56ch}
+.lesson .lbl{color:#5A4A00;font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style>body{margin:0}</style>
 </head>
 <body>
 
 <header class="wrap top">
-  <div class="topbar mono">
-    <span><b>Rajas Belsare</b> &nbsp;/&nbsp; E-commerce &amp; Operations &nbsp;/&nbsp; Pune</span>
+  <div class="topbar">
+    <span class="who2"><b>Rajas Belsare</b> <span>E-commerce and operations, Pune</span></span>
     <div class="topright"><div class="modes" role="group" aria-label="View"><button type="button" data-m="play" aria-pressed="true">Play the games</button><button type="button" data-m="quick" aria-pressed="false">30-second version</button></div><a class="btn ghost" href="https://rajasbelsare.com/resume.pdf" target="_blank" rel="noopener">Download resume ↗</a></div>
   </div>
   <div class="head">
     <h1><span>Can you do</span><span class="tape">my job?</span></h1>
     <div>
-      <div class="hello"><figure class="snap"><img src="img/beach-240.webp" alt="Rajas Belsare smiling at the beach at sunset" width="112" height="112"><span class="tp"></span></figure><div><p class="hi">Hi, I'm Rajas.</p><p class="hi-sub mono">E-commerce lead · Pattern · Pune</p></div></div>
+      <div class="hello"><figure class="snap"><img src="img/beach-240.webp" alt="Rajas Belsare smiling at the beach at sunset" width="112" height="112"><span class="tp"></span></figure><div><p class="hi">Hi, I'm Rajas.</p><p class="hi-sub">Team lead at Pattern, Pune</p></div></div>
       <p class="intro">Eight quick games, each one a real piece of my job: running Amazon stores across Europe, clearing a Monday inbox, firefighting five cities. Pick one. No experience needed.</p>
-      <div class="score mono">
-        <div><span>Games cleared</span><b id="cleared">0 / 8</b></div>
-        <div><span>Each game</span><b>About 1 min</b></div>
+      <div class="score">
+        <p class="prog"><b id="cleared">0 / 8</b> games cleared. Each one takes about a minute.</p>
         <button class="badgebtn" type="button" id="badgebtn">Staff badge</button>
       </div>
     </div>
@@ -596,14 +621,14 @@ footer.base{padding-block:20px 36px;color:var(--muted);display:flex;justify-cont
 </section>
 <div class="hazard" role="presentation"></div>
 <section class="wrap contact" id="contact">
-  <div><p class="eyebrow mono">Hiring for chaos?</p><h2>Let's talk.</h2></div>
+  <div><h2><span class="hq">Hiring for chaos?</span> Let's talk.</h2></div>
   <div class="lines">
     <div class="line"><div><div class="mono">Email</div><div class="val" id="email">belsare.rajas@gmail.com</div></div><button class="btn" id="copy" type="button">Copy</button></div>
     <div class="line"><div><div class="mono">LinkedIn</div><div class="val">linkedin.com/in/rajasbelsare</div></div><a class="btn ghost" href="https://www.linkedin.com/in/rajasbelsare/" target="_blank" rel="noopener">Open ↗</a></div>
     <div class="line"><div><div class="mono">Resume</div><div class="val">PDF, 3 pages</div></div><a class="btn ghost" href="https://rajasbelsare.com/resume.pdf" target="_blank" rel="noopener">Download ↗</a></div>
   </div>
 </section>
-<footer class="wrap base mono"><span>© 2026 Rajas Belsare</span><span>Patterns in chaos, turned into order.</span></footer>
+<footer class="wrap base"><span>© 2026 Rajas Belsare</span><span>Patterns in chaos, turned into order.</span></footer>
 <div class="sr" aria-live="polite" id="live"></div>
 
 <script>
@@ -692,9 +717,9 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 /* shell */
 const GAMES=[];let cur=null;const cleared=new Set();const add=g=>GAMES.push(g);
 function renderBoard(){
-  $('board').innerHTML=GAMES.map((g,i)=>`<button class="shift" role="tab" type="button" id="tab-${g.id}" aria-controls="console" aria-selected="${cur===g.id}" tabindex="${cur===g.id?0:-1}" data-id="${g.id}">${svg(g.icon)}<span class="n mono">Game ${i+1}</span><span class="name">${g.name}</span><span class="meta mono">${g.area}</span>${cleared.has(g.id)?'<span class="done">CLEARED</span>':''}</button>`).join('');
+  $('board').innerHTML=GAMES.map((g,i)=>`<button class="shift" role="tab" type="button" id="tab-${g.id}" aria-controls="console" aria-selected="${cur===g.id}" tabindex="${cur===g.id?0:-1}" data-id="${g.id}">${svg(g.icon)}<span class="tx"><span class="name">${g.name}</span><span class="meta">${g.area}</span></span>${cleared.has(g.id)?'<span class="done">CLEARED</span>':''}</button>`).join('');
   $('board').querySelectorAll('.shift').forEach(b=>b.onclick=()=>open(b.dataset.id,true));
-  $('cleared').textContent=cleared.size+' / '+GAMES.length;updBadgeBtn();
+  $('cleared').textContent=cleared.size+' of '+GAMES.length;updBadgeBtn();
 }
 $('board').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=GAMES.findIndex(g=>g.id===cur),n=(i+(e.key==='ArrowRight'?1:-1)+GAMES.length)%GAMES.length;open(GAMES[n].id);$('tab-'+GAMES[n].id).focus();});
 function stopCur(){const g=GAMES.find(x=>x.id===cur);if(g&&g.running){g.running=false;g.stop&&g.stop();}disarm();document.querySelectorAll('body > .ghost').forEach(x=>x.remove());}
@@ -1265,7 +1290,7 @@ function loadProgress(){try{const d=JSON.parse(localStorage.getItem('rb-play')||
 const starTotal=()=>['store','markets','fraud','agents'].reduce((a,id)=>a+((bests[id]&&bests[id].stars)||0),0);
 function updBadgeBtn(){const b=$('badgebtn');if(!b)return;const n=cleared.size,T=GAMES.length;
  b.classList.toggle('ready',n>=3);b.setAttribute('aria-disabled',n<3?'true':'false');
- b.textContent=n>=T?'Your certified badge ★':n>=3?'Your staff badge ★':`Staff badge · clear ${3-n} more game${3-n>1?'s':''}`;}
+ b.textContent=n>=T?'Your certified badge ★':n>=3?'Your staff badge ★':`Clear ${3-n} more game${3-n>1?'s':''} to unlock your staff badge`;}
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function drawBadge(cv){
  const W=600,H=840,c=cv.getContext('2d');cv.width=W;cv.height=H;
