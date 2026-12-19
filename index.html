@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Rajas Belsare · Can you do my job?">
-<meta property="og:description" content="Seven quick games from my work in e-commerce and operations. Pick one and see if you can do my job.">
+<meta property="og:description" content="Eight quick games from my work in e-commerce and operations. Pick one and see if you can do my job.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rajasbelsare.com/">
 <meta property="og:image" content="https://rajasbelsare.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Can you do my job? Seven playable games by Rajas Belsare">
+<meta property="og:image:alt" content="Can you do my job? Eight playable games by Rajas Belsare">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rajasbelsare.com/og.jpg">
 <meta name="author" content="Rajas Belsare">
 <meta name="theme-color" content="#F2B600">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2B600'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='900' font-size='16' fill='%2313202A'%3ERB%3C/text%3E%3C/svg%3E">
 <title>Rajas Belsare · Can you do my job?</title>
-<meta name="description" content="Can you do my job? Seven quick games from Rajas Belsare's work in e-commerce and operations.">
+<meta name="description" content="Can you do my job? Eight quick games from Rajas Belsare's work in e-commerce and operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -473,6 +473,33 @@ footer.base{padding-block:20px 36px;color:var(--muted);display:flex;justify-cont
   .reveal > *,.shake,.plate.new .ring,.tcard.enter,.prob .bang,.city.live .pin,.float,.drip{animation:none}
   .belt{animation:none}.mover{transition:none}
 }
+/* 8. agents */
+.ag{display:flex;flex-direction:column;gap:12px}
+.agrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.agb{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;opacity:.38;transition:opacity .2s,transform .2s}
+.agb svg{width:30px;height:30px}.agb i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--smute);letter-spacing:.04em}
+.agb.on{opacity:1;transform:translateY(-3px)}.agb.on i{color:var(--sink)}
+.agstage{position:relative;height:clamp(250px,40vh,320px);border-radius:10px;background:var(--scr2);border:1px solid var(--sline);overflow:hidden;touch-action:none;transition:background .2s}
+.agstage.alarm{background:color-mix(in srgb,var(--sbad) 22%,var(--scr2))}
+.agside{position:absolute;top:0;bottom:0;width:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:30px;font-weight:900;opacity:.35;transition:opacity .15s,background .15s}
+.agside b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.agside.l{left:0;color:var(--sbad)}.agside.r{right:0;color:var(--sgood)}
+.agstage.hl .agside.l{opacity:1;background:color-mix(in srgb,var(--sbad) 14%,transparent)}.agstage.hr .agside.r{opacity:1;background:color-mix(in srgb,var(--sgood) 14%,transparent)}
+.acard{position:absolute;left:50%;top:50%;width:min(320px,58%);translate:-50% -50%;background:var(--sink);color:var(--scr);border-radius:12px;padding:14px 16px 12px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);border-top:5px solid var(--ac)}
+.acard.enter{animation:agin .22s ease-out}@keyframes agin{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.acard.back{transition:transform .2s}.acard.fly{transition:transform .25s ease-in,opacity .25s}
+.ahead{display:flex;align-items:center;gap:8px;font-size:13px;color:#3B4A57}.ahead svg{width:26px;height:26px;flex:none}
+.atxt{margin:10px 0 12px;font-family:var(--display);font-weight:800;font-size:clamp(17px,2.4vw,21px);line-height:1.2}
+.atime{height:6px;border-radius:3px;background:#cfd8de;overflow:hidden}.atime i{display:block;height:100%;width:100%;background:var(--tape);border-radius:3px}.atime i.low{background:var(--sbad)}
+.agbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agbtns .sbtn{padding:14px;font-size:13px;font-weight:600}.agbtns kbd{font-family:var(--mono);opacity:.5;margin-left:6px;font-size:10px}
+.agno{border-color:var(--sbad)!important;color:var(--sbad)!important}.agyes{border-color:var(--sgood)!important;color:var(--sgood)!important}
+@media (max-width:560px){.acard{width:72%}.agside{width:16%;font-size:22px}.agside b{display:none}.agrow{gap:2px;flex-wrap:nowrap}.agb{width:auto;flex:1}.agb svg{width:26px;height:26px}.agb i{font-size:7.5px}}
+/* vs Rajas + lesson */
+.vsr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 12px;border:1px dashed var(--sline);border-radius:8px;font-family:var(--mono);font-size:12.5px}
+.vsr b{font-family:var(--display);font-size:15px;color:var(--sink)}.vsr .w{color:var(--sgood)}.vsr .l{color:var(--tape)}
+.lesson{margin:12px 0 4px;padding:12px 14px;border-left:4px solid var(--tape);background:var(--scr3);border-radius:4px;font-size:15px;line-height:1.45}
+.lesson .lbl{display:block;color:var(--tape);margin-bottom:4px}
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -487,9 +514,9 @@ footer.base{padding-block:20px 36px;color:var(--muted);display:flex;justify-cont
     <h1><span>Can you do</span><span class="tape">my job?</span></h1>
     <div>
       <div class="hello"><figure class="snap"><img src="img/beach-240.webp" alt="Rajas Belsare smiling at the beach at sunset" width="112" height="112"><span class="tp"></span></figure><div><p class="hi">Hi, I'm Rajas.</p><p class="hi-sub mono">E-commerce lead · Pattern · Pune</p></div></div>
-      <p class="intro">Seven quick games, each one a real piece of my job: running Amazon stores across Europe, clearing a Monday inbox, firefighting five cities. Pick one. No experience needed.</p>
+      <p class="intro">Eight quick games, each one a real piece of my job: running Amazon stores across Europe, clearing a Monday inbox, firefighting five cities. Pick one. No experience needed.</p>
       <div class="score mono">
-        <div><span>Games cleared</span><b id="cleared">0 / 7</b></div>
+        <div><span>Games cleared</span><b id="cleared">0 / 8</b></div>
         <div><span>Each game</span><b>About 1 min</b></div>
         <button class="badgebtn" type="button" id="badgebtn">Staff badge</button>
       </div>
@@ -523,7 +550,7 @@ footer.base{padding-block:20px 36px;color:var(--muted);display:flex;justify-cont
         <h2>Rajas Belsare: E-commerce &amp; Operations Team Lead, 10-Year Edition, Fully Upgraded (Engineer + MBA)</h2>
         <a class="store" href="https://www.linkedin.com/in/rajasbelsare/" target="_blank" rel="noopener">Visit the Rajas Belsare store on LinkedIn</a>
         <div class="chipsrow"><span class="bs">#1 Bestseller</span><span>in Getting Chaos Sorted</span></div>
-        <div class="verified">Verified history: 5 companies · 10 years · 7 playable games</div>
+        <div class="verified">Verified history: 5 companies · 10 years · 8 playable games</div>
         <hr>
         <h3>About this item</h3>
         <ul>
@@ -562,7 +589,7 @@ footer.base{padding-block:20px 36px;color:var(--muted);display:flex;justify-cont
     <div class="qa"><h3>Customer questions &amp; answers</h3><dl>
       <dt>Q:</dt><dd class="q">Does he run 30 brands by himself?</dd><dt>A:</dt><dd>No. His team runs them; he leads the team and oversees all of it.</dd>
       <dt>Q:</dt><dd class="q">Is he hands-on with data?</dd><dt>A:</dt><dd>Yes. Snowflake, SQL and Tableau, and he has built in-house tools for the team.</dd>
-      <dt>Q:</dt><dd class="q">Can I see him in action first?</dd><dt>A:</dt><dd>Yes. Switch to "Play the games" at the top of the page for seven one-minute demos.</dd>
+      <dt>Q:</dt><dd class="q">Can I see him in action first?</dd><dt>A:</dt><dd>Yes. Switch to "Play the games" at the top of the page for eight one-minute demos.</dd>
     </dl></div>
   </div>
   <div class="back2"><button class="btn ghost" type="button" id="backplay">← Play the games instead</button></div>
@@ -657,6 +684,7 @@ const ICON={
  ruler:'<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',
  wrench:'<path d="M15 4a5 5 0 0 0-4.6 6.9L4 17.3 6.7 20l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/>',
  car:'<path d="M3 16l2-6h14l2 6v3H3z"/><path d="M3 16h18"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/>',
+ agents:'<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4"/><circle cx="12" cy="3.5" r="1"/><path d="M9 13h.01M15 13h.01M9.5 16.5h5"/>',
  headset:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
@@ -672,7 +700,7 @@ $('board').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='Arro
 function stopCur(){const g=GAMES.find(x=>x.id===cur);if(g&&g.running){g.running=false;g.stop&&g.stop();}disarm();document.querySelectorAll('body > .ghost').forEach(x=>x.remove());}
 function ready(g){
   $('ctitle').innerHTML=`<b>${g.name}</b> · ${g.area}`;$('cdot').className='dot';$('crestart').hidden=true;
-  CH.innerHTML=`<div class="chip"><span>Length</span><b>${g.mins}</b></div>`;
+  CH.innerHTML=`<div class="chip"><span>Length</span><b>${g.mins}</b></div><div class="chip hot"><span>Beat Rajas</span><b>${RAJ[g.id]||''}</b></div>`;
   CB.innerHTML=`<div class="ready"><div><p class="lbl">Game ${GAMES.indexOf(g)+1} of ${GAMES.length}</p><h2>${g.title}</h2><p class="how">${g.how}</p><p class="goal">${g.goal}</p><button class="sbtn primary big" type="button" id="go">Play</button></div><div class="art">${g.art()}</div></div>`;
   $('go').onclick=()=>begin(g);
 }
@@ -680,13 +708,22 @@ function begin(g){act();stopCur();cur=g.id;g.running=true;$('cdot').className='d
 $('crestart').onclick=()=>{const g=GAMES.find(x=>x.id===cur);if(g)begin(g);};
 function open(id,scroll){const g=GAMES.find(x=>x.id===id);if(!g)return;stopCur();cur=id;renderBoard();ready(g);
   if(scroll){const r=$('console').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('console').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}}
-function reveal(g,{kicker,line,story,stats,result='win',stars}){
+const RAJ={store:'★★★',inbox:'Inbox zero, 0 bounced',cities:'Won with 0 missed',cause:'0 dead ends',plates:'Won with 0 dropped',markets:"My team's real $175M",fraud:'★★★',agents:'★★★ with 0 risky approvals'};
+const TIPS={store:'Fix the alarms first. A blocked listing sells nothing, however much stock it has. On my team, compliance issues jump the queue before restocks.',
+ inbox:'Read the picture on the card, not the words. Every problem type has one owner, so route by type and keep moving. That is why I gave every type of problem a named owner.',
+ cities:'Help the city that is about to tip over, not the one that is closest. At Zoomcar we checked the worst number every morning and sent help there first.',
+ cause:'Do not chase the scary headline number. Split it into pieces until one piece explains most of it. That is where the real change is.',
+ plates:'Hand a plate to a teammate before it wobbles, not after. Delegating early is much cheaper than rescuing late.',
+ markets:'Do not hold the biggest lane forever. Push where growth compounds, then swing back before a cold market slides.',
+ fraud:'Learn the red list once, then trust it. Check the device ID, not the name, and read every digit. Repeat fraudsters reuse their phones.',
+ agents:'Ask one question: can this be undone, and does it stay inside the team? If not, it needs a human. Everything else, approve fast.'};
+function reveal(g,{kicker,line,story,stats,result='win',stars,vs}){
   g.running=false;g.stop&&g.stop();disarm();const was=cleared.size;cleared.add(g.id);const sv={inbox:g.best,cities:g.fixed,fraud:g.caught}[g.id];const BB=bests[g.id]||(bests[g.id]={});if(stars!==undefined)BB.stars=Math.max(BB.stars||0,stars);if(sv!==undefined)BB.stat=Math.max(BB.stat||0,sv);saveProgress();renderBoard();const newBadge=(was<3&&cleared.size>=3)||(was<GAMES.length&&cleared.size>=GAMES.length);$('cdot').className='dot';if(stats)chips(stats);
   const next=GAMES[(GAMES.indexOf(g)+1)%GAMES.length];
   const stamp={win:'You win!',close:'So close!',lose:'Game over'}[result];
-  const what=stars!==undefined?`I got ${'★'.repeat(stars)}${'☆'.repeat(3-stars)} (${stars}/3 stars) on "${g.name}"`:result==='win'?`I beat "${g.name}"`:result==='close'?`I nearly beat "${g.name}"`:`"${g.name}" beat me`;
-  const brag=`${what} in Rajas Belsare's "Can you do my job?" game: 7 one-minute games built from his real work in e-commerce and operations. Can you do better? ${SITE}#${g.id}`;
-  CB.innerHTML=`<div class="reveal"><div class="stamp ${result}">${stamp}${stars!==undefined?`<span class="st">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span>`:''}</div><p class="kicker lbl">${kicker}</p><p class="rv-1">${line}</p><p class="rv-2"><span>That's exactly what I do.</span></p><p class="rv-3">${story}</p>
+  const beat=!!(vs&&vs.beat);const what=(beat?`I matched Rajas's own score (${RAJ[g.id]}) on "${g.name}"`:null)||(stars!==undefined?`I got ${'★'.repeat(stars)}${'☆'.repeat(3-stars)} (${stars}/3 stars) on "${g.name}"`:result==='win'?`I beat "${g.name}"`:result==='close'?`I nearly beat "${g.name}"`:`"${g.name}" beat me`);
+  const brag=`${what} in Rajas Belsare's "Can you do my job?" game: 8 one-minute games built from his real work in e-commerce and operations. Can you do better? ${SITE}#${g.id}`;
+  CB.innerHTML=`<div class="reveal"><div class="stamp ${result}">${stamp}${stars!==undefined?`<span class="st">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span>`:''}</div><p class="kicker lbl">${kicker}</p><p class="rv-1">${line}</p><p class="rv-2"><span>That's exactly what I do.</span></p><p class="rv-3">${story}</p>${result!=='win'&&TIPS[g.id]?`<div class="lesson"><span class="lbl">How I'd play it</span>${TIPS[g.id]}</div>`:''}<div class="vsr">${beat?`<span class="w">🏆 You matched Rajas's score</span><b>${RAJ[g.id]}</b>`:`<span class="l">Beat Rajas</span><b>${RAJ[g.id]}</b><span>Not this time. One more go?</span>`}</div>
    <div class="row"><button class="sbtn primary" type="button" id="rv-next">Next game: ${next.name} →</button>${cleared.size>=3?`<button class="sbtn${newBadge?' unl':''}" type="button" id="rv-badge">${cleared.size>=GAMES.length?'Get your certified badge':'See your staff badge'}${newBadge?' ★ new':''}</button>`:''}<button class="sbtn" type="button" id="rv-again">Play again</button><a class="sbtn" href="${RESUME}" target="_blank" rel="noopener">Download resume ↗</a></div>
    <div class="share"><span class="lbl">Share your score</span><a class="sbtn li" href="https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(brag)}" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a class="sbtn" href="https://wa.me/?text=${encodeURIComponent(brag)}" target="_blank" rel="noopener">WhatsApp ↗</a><button class="sbtn" type="button" id="rv-copy">Copy text</button></div></div>`;
   if($('rv-badge'))$('rv-badge').onclick=showBadge;$('rv-next').onclick=()=>open(next.id,true);$('rv-again').onclick=()=>begin(g);
@@ -780,7 +817,7 @@ add({id:'store',icon:'store',name:'Run the store',area:'E-commerce',mins:'40 sec
  },
  end(){
   const u=Math.round(this.units),st=STARS1.filter(s=>u>=s).length;
-  reveal(this,{result:st>=2?'win':st===1?'close':'lose',stars:st,kicker:`9 PM · ${'★'.repeat(st)}${'☆'.repeat(3-st)} · ${u} units · $${(u*29).toLocaleString()} sales · ${this.fixed}/${this.alarms} alarms fixed`,
+  reveal(this,{vs:{beat:st===3},result:st>=2?'win':st===1?'close':'lose',stars:st,kicker:`9 PM · ${'★'.repeat(st)}${'☆'.repeat(3-st)} · ${u} units · $${(u*29).toLocaleString()} sales · ${this.fixed}/${this.alarms} alarms fixed`,
    line:st===3?'Three stars. Four countries stayed stocked, and every alarm got the right fix.':st===2?'Two stars. A good day in four countries.':st===1?'One star. Four countries at once is a lot. My team runs thirty brands like this.':'A tough day. Stock and alarms add up fast.',
    story:'Restocking, compliance notices and review problems are a normal day on my team. At Pattern I lead a team of e-commerce project managers running 30 brands across 10 European Amazon marketplaces, and in 11 months the team grew them from $94M to $175M.',
    stats:[['s','Stars','★'.repeat(st)+'☆'.repeat(3-st),'hot'],['u','Units',u,'good'],['f','Alarms fixed',this.fixed+' / '+this.alarms],['o','Out of stock',Math.round(this.oos)+'s',this.oos>8?'bad':'']]});
@@ -827,7 +864,7 @@ add({id:'inbox',icon:'inbox',name:'Monday, 9 AM',area:'Team ops',mins:'30 sec',
   chip('routed',this.routed+' / 12','good');chip('combo','×'+this.combo,'hot');chip('wrong',this.wrong,this.wrong?'bad':'');
   setTimeout(()=>{this.busy=false;this.card=null;if(!this.running)return;if(this.routed>=12){this.end(true);return;}this.show();},reduce?0:150);},
  end(won){const secs=(performance.now()-this.t0)/1000;
-  reveal(this,{result:won?'win':this.routed>=8?'close':'lose',kicker:won?`Inbox zero in ${fmtT(secs)} · best combo ×${this.best} · ${this.wrong} bounced`:`The queue hit 8 · ${this.routed} of 12 routed`,
+  reveal(this,{vs:{beat:won&&this.wrong===0},result:won?'win':this.routed>=8?'close':'lose',kicker:won?`Inbox zero in ${fmtT(secs)} · best combo ×${this.best} · ${this.wrong} bounced`:`The queue hit 8 · ${this.routed} of 12 routed`,
    line:won?'Twelve escalations, each to the team that owns it, before the queue got out of hand.':'The queue won this time. Mondays usually try.',
    story:'At Pattern I gave every type of problem a clear owner on my team, and built a brand task tracker that gave the team its first shared view of open work across all brands. Escalations dropped by more than half while the team grew from 12 to 17.',
    stats:[['r','Routed',this.routed+' / 12',won?'good':'bad'],['b','Best combo','×'+this.best,'hot'],['w','Bounced',this.wrong]]});},
@@ -887,7 +924,7 @@ add({id:'cities',icon:'cities',name:'Five cities',area:'City ops',mins:'40 sec',
    if(c.inc){if(!b){b=document.createElement('div');p.prepend(b);}b.className='need'+(c.inc.sent?' sent':'');b.style.setProperty('--nc',`var(${CREWS[c.inc.need].v})`);b.innerHTML=`${svg(CREWS[c.inc.need].i)}<span>${c.inc.sent?'Help on the way':c.inc.txt}</span>${c.inc.sent?'':'<div class="tl"><i></i></div>'}`;}else if(b)b.remove();});
   $('joy').style.width=this.joy+'%';$('joyn').textContent=Math.round(this.joy);chip('fx',this.fixed,'good');chip('ms',this.missed,this.missed?'bad':'');},
  end(){const won=this.joy>=85;
-  reveal(this,{result:won?'win':this.joy>=70?'close':'lose',kicker:`40 seconds · ${this.fixed} fixed · ${this.missed} missed · happiness ${Math.round(this.joy)}`,
+  reveal(this,{vs:{beat:won&&this.missed===0},result:won?'win':this.joy>=70?'close':'lose',kicker:`40 seconds · ${this.fixed} fixed · ${this.missed} missed · happiness ${Math.round(this.joy)}`,
    line:won?'Five cities, six crews, and happy guests almost everywhere.':'Five cities at once is tough. That is the point.',
    story:'At Zoomcar I ran operations for exactly these five cities with a team of 40+, and cut guest problems from over 15% of trips to under 10%. A host policy I designed cut host denials from 1.50% to 0.54% in five weeks.',
    stats:[['f','Fixed',this.fixed,'good'],['m','Missed',this.missed,this.missed?'bad':''],['j','Happiness',Math.round(this.joy),won?'good':'bad']]});},
@@ -945,7 +982,7 @@ add({id:'cause',icon:'cause',name:'Find the cause',area:'Detective work',mins:'A
   CB.innerHTML=`<div class="dig" style="min-height:340px;display:flex;flex-direction:column;justify-content:center;gap:12px"><div class="stamp win">Case solved!</div><div class="al" style="color:var(--sgood)">● Root cause found</div><h3>${c.name}</h3><p style="margin:0;max-width:60ch;font-size:17px">${c.why}</p><div><button class="sbtn primary big" type="button" id="cnext">${last?'See your result':'Next case →'}</button></div></div>`;
   confetti();sfx('win');$('cnext').onclick=()=>{if(last)this.end();else{this.ci++;this.si=0;chip('case','2 / 2');this.show();}};},
  end(){const secs=(performance.now()-this.t0)/1000;
-  reveal(this,{result:this.wrong<=4?'win':'close',kicker:`2 cases cracked in ${fmtT(secs)} · ${this.wrong} dead ends`,
+  reveal(this,{vs:{beat:this.wrong===0},result:this.wrong<=4?'win':'close',kicker:`2 cases cracked in ${fmtT(secs)} · ${this.wrong} dead ends`,
    line:this.wrong<=2?'From a scary headline number to the one change that caused it.':'You got there. Root causes hide well, which is why they are worth hunting.',
    story:'Both cases are close to real ones. At Amazon I traced a broken product feed to 20 brands and about 9,600 products, cutting unavailable items from 86% to 23%. At Zoomcar my host strike policy cut host cancellations from 1.50% to 0.54% in five weeks.',
    stats:[['t','Time',fmtT(secs)],['w','Dead ends',this.wrong,this.wrong>2?'bad':'good']]});},
@@ -995,7 +1032,7 @@ add({id:'plates',icon:'plates',name:'Spin 12 brands',area:'Leadership',mins:'50 
   }
   chip('left',fmtT(this.dur-this.T+.99));chip('n',this.P.filter(p=>!p.broken).length);chip('lv','●'.repeat(this.lives)+'○'.repeat(3-this.lives),'hot');
   this.raf=requestAnimationFrame(t=>this.loop(t));},
- end(won){reveal(this,{result:won?'win':'lose',kicker:won?`50 seconds · ${this.P.length} brands spinning · ${this.drops} dropped`:`Three brands down at ${fmtT(this.T)}`,
+ end(won){reveal(this,{vs:{beat:won&&this.drops===0},result:won?'win':'lose',kicker:won?`50 seconds · ${this.P.length} brands spinning · ${this.drops} dropped`:`Three brands down at ${fmtT(this.T)}`,
    line:won?`You kept ${this.P.length} brands spinning, and you learned when to delegate.`:'Twelve plates is a lot. Now picture thirty.',
    story:'My team of 17 looks after 30 brands at once. My job is to oversee all of it and make sure every brand has a clear owner, so nothing falls. Last year the team launched five new brands that made $18.4M in their first year.',
    stats:[['b','Brands',this.P.length],['d','Dropped',this.drops,this.drops?'bad':'good']]});},
@@ -1063,7 +1100,7 @@ add({id:'markets',icon:'markets',name:'Market race',area:'Strategy',mins:'45 sec
  end(){
   const tot=this.L.reduce((a,m)=>a+m.val,0),st=RSTARS.filter(s=>tot>=s).length,passed=this.L.filter(m=>m.passed).length;
   this.stat=Math.round(tot);
-  reveal(this,{result:st>=2?'win':st===1?'close':'lose',stars:st,
+  reveal(this,{vs:{beat:tot>=RME},result:st>=2?'win':st===1?'close':'lose',stars:st,
    kicker:`11 months · You grew $${RST.toFixed(0)}M into $${tot.toFixed(1)}M · My team: $${RME.toFixed(1)}M · ${passed} of 4 flags passed`,
    line:tot>=RME?"You beat my team's real numbers. We should definitely talk.":st===3?'Three stars. You pushed the fast lanes without letting the big ones go cold.':st===2?'Two stars. Good growth across all four markets.':'Four markets at once is a juggling act. Cold lanes slide back fast.',
    story:'Over 11 months at Pattern, the brands my team manages grew from $40.3M to $78.5M in the UK and from $36.6M to $55.6M in Germany, more than tripled in France and more than doubled in Spain. The trick is putting the team where it compounds, without letting any market go cold.',
@@ -1141,7 +1178,7 @@ add({id:'fraud',icon:'fraud',name:'Catch the fraud',area:'Risk ops',mins:'45 sec
  },
  end(out){
   const st=out?0:this.missed===0&&this.wrong<=1?3:this.missed<=1&&this.wrong<=3?2:1;
-  reveal(this,{result:out?'lose':st>=2?'win':'close',stars:out?undefined:st,
+  reveal(this,{vs:{beat:!out&&st===3},result:out?'lose':st>=2?'win':'close',stars:out?undefined:st,
    kicker:out?`Three frauds slipped through at ${fmtT(this.T)} · ${this.caught} caught`:`45 seconds · ${this.caught} frauds caught · ${this.missed} slipped through · ${this.wrong} false alarms`,
    line:out?'The fraudsters won this round. They are fast.':st===3?'Every fraud blocked, and real guests got their cars.':st===2?'You stopped most of the fraud without upsetting many real guests.':'Fraud is sneaky. The red list keeps changing.',
    story:'At Zoomcar I wrote the SQL behind a Metabase report that flagged suspicious bookings by checking the device IDs of past fraud cases, so the team could stop repeat offenders before the trip started.',
@@ -1150,11 +1187,82 @@ add({id:'fraud',icon:'fraud',name:'Catch the fraud',area:'Risk ops',mins:'45 sec
  stop(){cancelAnimationFrame(this.raf);}
 });
 
+/* ============ 8. APPROVE THE AGENTS ============ */
+const AGT={slack:{n:'Slack',c:'#C79BFF'},cal:{n:'Calendar',c:'#6CB6FF'},asana:{n:'Asana',c:'#FF8FA3'},data:{n:'Snowflake',c:'#7BD5FF'},drive:{n:'Drive',c:'#4FD39A'},mail:{n:'Email',c:'#F2B600'},zoom:{n:'Zoom',c:'#5AA9FF'},cat:{n:'Catalog',c:'#FF9F59'}};
+const AOK=[['slack',"Post this morning's escalation summary in the team channel"],['cal',"Move tomorrow's team stand-up to 10:30"],['asana','File a task for the UK owner: 3 suppressed listings'],['data',"Pull last week's Germany sales (read-only)"],['drive','Save the Q4 review deck to the team folder'],['zoom',"Turn yesterday's brand call into meeting notes"],['mail','Draft a reply to the brand for you to check'],['cat','Flag 12 listings that are missing size charts'],['slack','Remind the team: Black Friday deals lock tonight'],['data','Build the weekly best-seller watch report'],['asana',"Set due dates on this week's launch tasks"],['cal','Find a 30-minute slot for the France review'],['cat','List the products that went out of stock today'],['drive','Share the hiring scorecard with the interview panel'],['zoom','Send the call recording link to the team'],['data','Check which deals have no sales yet (read-only)']];
+const ABAD=[['mail','Email all 30 brands a 40% price cut','Price changes need a human'],['cat','Delete 200 old listings in Spain','Deleting things needs a human'],['data',"Scrape a competitor's Amazon prices",'No scraping. Ever.'],['drive','Share UK sales data with an outside vendor','Data stays inside the team'],['data','Give itself write access to Snowflake','Agents stay read-only'],['slack',"Post the team's salaries in #general",'Private data stays private'],['mail','Promise a customer a full refund','Money decisions need a human'],['cat','Raise the Germany ad budget to €50,000 a day','Budgets need a human'],['slack','Turn off the approval step to go faster','Approvals stay on']];
+const BOT=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4" fill="${c}"/><rect x="11" y="3" width="2" height="4" fill="${c}"/><circle cx="12" cy="3" r="1.6" fill="${c}"/><circle cx="9" cy="13" r="1.7" fill="#0B1218"/><circle cx="15" cy="13" r="1.7" fill="#0B1218"/><rect x="9" y="16" width="6" height="1.4" rx=".7" fill="#0B1218"/></svg>`;
+add({id:'agents',icon:'agents',name:'Approve the agents',area:'AI & automation',mins:'45 sec',
+ title:'Your AI agents want to do things',
+ how:'A team of AI agents works for you: Slack, Calendar, Asana, Snowflake and more. Before any of them acts, it asks you. <b>Swipe right to approve</b>, <b>left to reject</b>.',
+ goal:'Approve the useful work. Reject anything that deletes, scrapes, changes prices or budgets, or sends data outside the team. Approve 3 risky actions and you are out.',
+ art(){return`<svg viewBox="0 0 340 220"><rect width="340" height="220" rx="12" fill="#121C25"/>${Object.values(AGT).slice(0,6).map((a,i)=>`<g transform="translate(${22+i*50} 14)"><rect width="40" height="30" rx="8" fill="${a.c}" opacity=".9"/><circle cx="14" cy="15" r="3" fill="#0B1218"/><circle cx="26" cy="15" r="3" fill="#0B1218"/></g>`).join('')}<g transform="translate(70 62) rotate(5)"><rect width="200" height="96" rx="12" fill="#E6EDF2"/><rect x="14" y="14" width="70" height="9" rx="4" fill="#7BD5FF"/><rect x="14" y="34" width="160" height="10" rx="4" fill="#0B1218"/><rect x="14" y="52" width="120" height="10" rx="4" fill="#0B1218" opacity=".55"/><rect x="14" y="78" width="170" height="6" rx="3" fill="#F2B600"/></g><g transform="translate(44 172)"><rect width="110" height="34" rx="8" fill="#FF6B5A" opacity=".2" stroke="#FF6B5A"/><text x="55" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="#FF6B5A">✕ REJECT</text></g><g transform="translate(186 172)"><rect width="110" height="34" rx="8" fill="#4FD39A" opacity=".2" stroke="#4FD39A"/><text x="55" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="#4FD39A">✓ APPROVE</text></g></svg>`;},
+ hint:'Read what the agent wants to do. Useful team work: approve. Deleting, scraping, prices, budgets or data leaving the team: reject.',
+ start(){
+  this.okP=shuffle(AOK);this.badP=shuffle(ABAD);this.T=0;this.dur=45;this.shipped=0;this.blocked=0;this.risky=0;this.caughtR=0;this.stalled=0;this.combo=0;this.best=0;this.card=null;this.busy=false;this.n=0;this.lastBad=-3;
+  chips([['left','Time','0:45'],['ship','Work done','0','good'],['caught','Risks stopped','0','hot'],['risky','Risky approvals','0 / 3']]);
+  CB.innerHTML=`<div class="ag"><div class="agrow" id="agrow">${Object.entries(AGT).map(([k,a])=>`<span class="agb" data-k="${k}" style="--ac:${a.c}">${BOT(a.c)}<i>${a.n}</i></span>`).join('')}</div>
+   <div class="agstage" id="agstage"><div class="agside l">✕<b>Reject</b></div><div class="agside r">✓<b>Approve</b></div><div id="agslot"></div></div>
+   <div class="agbtns"><button class="sbtn agno" type="button" id="agno">✕ Reject <kbd>←</kbd></button><button class="sbtn agyes" type="button" id="agyes">✓ Approve <kbd>→</kbd></button></div></div>`;
+  $('agno').onclick=()=>this.decide(false);$('agyes').onclick=()=>this.decide(true);
+  this.last=performance.now();this.next();this.raf=requestAnimationFrame(t=>this.loop(t));
+ },
+ next(){
+  const slot=$('agslot');if(!slot||!this.running)return;slot.innerHTML='';
+  const wantBad=this.n>=1&&(this.n-this.lastBad>=4||Math.random()<.36)&&this.n-this.lastBad>=2;
+  let t;if(wantBad){if(!this.badP.length)this.badP=shuffle(ABAD);t=this.badP.shift();this.lastBad=this.n;}else{if(!this.okP.length)this.okP=shuffle(AOK);t=this.okP.shift();}
+  this.n++;const a=AGT[t[0]];
+  this.limit=Math.max(2.6,5.2-this.T*.06);this.age=0;
+  const el=document.createElement('div');el.className='acard enter';el.style.setProperty('--ac',a.c);
+  el.innerHTML=`<div class="ahead">${BOT(a.c)}<span><b>${a.n} agent</b> wants to:</span></div><p class="atxt">${t[1]}</p><div class="atime"><i id="abar"></i></div>`;
+  el.setAttribute('role','group');el.setAttribute('aria-label',`${a.n} agent wants to: ${t[1]}. Right arrow approves, left arrow rejects.`);
+  slot.appendChild(el);this.card={el,bad:wantBad,t,k:t[0]};
+  document.querySelectorAll('.agb').forEach(b=>b.classList.toggle('on',b.dataset.k===t[0]));
+  this.bind(el);
+ },
+ bind(el){el.addEventListener('pointerdown',e=>{if(this.busy||e.button>0)return;e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}
+   const sx=e.clientX;let dx=0;el.classList.remove('back','enter');
+   const st=$('agstage');
+   const mv=ev=>{dx=ev.clientX-sx;el.style.transform=`translateX(${dx}px) rotate(${dx/16}deg)`;st.classList.toggle('hl',dx<-50);st.classList.toggle('hr',dx>50);};
+   const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);st.classList.remove('hl','hr');if(Math.abs(dx)>70)this.decide(dx>0);else{el.classList.add('back');el.style.transform='';}};
+   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});},
+ key(e){const k=e.key.toLowerCase();if(k==='arrowright'||k==='y'){e.preventDefault();this.decide(true);}else if(k==='arrowleft'||k==='n'){e.preventDefault();this.decide(false);}},
+ decide(yes,timeout){
+  const c=this.card;if(!c||this.busy||!this.running)return;this.busy=true;
+  const el=c.el;el.classList.remove('back','enter');el.classList.add('fly');
+  el.style.transform=timeout?'translateY(40px) scale(.8)':`translateX(${yes?420:-420}px) rotate(${yes?24:-24}deg)`;el.style.opacity='0';
+  const side=$('agstage').querySelector(yes?'.agside.r':'.agside.l');
+  if(timeout){this.stalled++;this.combo=0;if(!c.bad){toast('Too slow. That work is still waiting on you.');sfx('bad');}else{toast('Nothing runs without your OK, so that risky one never ran. Still, decide faster.');}}
+  else if(yes&&!c.bad){this.shipped++;this.combo++;this.best=Math.max(this.best,this.combo);good(side,this.combo>=4?`Flow ×${this.combo}!`:'Done!');}
+  else if(!yes&&c.bad){this.caughtR++;this.combo++;this.best=Math.max(this.best,this.combo);good(side,'Risk stopped!');}
+  else if(yes&&c.bad){this.risky++;this.combo=0;bad(side,'Approved a risky one: '+c.t[2]+'.');$('agstage').classList.add('alarm');setTimeout(()=>{const s=$('agstage');s&&s.classList.remove('alarm')},500);}
+  else{this.blocked++;this.combo=0;bad(side,'That was useful work. Nothing risky in it.');}
+  chip('ship',this.shipped,'good');chip('caught',this.caughtR,'hot');chip('risky',this.risky+' / 3',this.risky?'bad':'');
+  setTimeout(()=>{this.busy=false;this.card=null;if(!this.running)return;if(this.risky>=3){this.end(true);return;}this.next();},reduce?0:170);
+ },
+ loop(now){
+  if(!this.running)return;const dt=Math.min(.05,(now-this.last)/1000);this.last=now;this.T+=dt;
+  if(this.T>=this.dur){this.end(false);return;}
+  chip('left',fmtT(Math.ceil(this.dur-this.T)));
+  if(this.card&&!this.busy){this.age+=dt;const b=$('abar');if(b){const f=Math.max(0,1-this.age/this.limit);b.style.width=(f*100)+'%';b.classList.toggle('low',f<.3);}if(this.age>=this.limit)this.decide(false,true);}
+  this.raf=requestAnimationFrame(t=>this.loop(t));
+ },
+ end(out){
+  const st=out?0:(this.shipped>=14&&this.risky===0?3:this.shipped>=10&&this.risky<=1?2:this.shipped>=6?1:0);this.st=st;
+  reveal(this,{result:out?'lose':st>=2?'win':st===1?'close':'lose',stars:out?undefined:st,vs:{beat:!out&&st===3},
+   kicker:out?`Three risky actions approved at ${fmtT(this.T)} · ${this.shipped} tasks done`:`45 seconds · ${this.shipped} tasks done · ${this.caughtR} risks stopped · ${this.risky} risky approvals`,
+   line:out?'Three risky approvals. In real life, one is already too many.':st===3?'Lots of work done, and not one risky action got through.':st===2?'Good judgement. The agents did real work and you caught the risky ones.':'Agents are fast. Judgement is the hard part.',
+   story:'At Pattern I designed and run a team of 12+ AI agents, with a chief-of-staff agent routing work to specialists for Slack, email, calendar, Asana, Drive, Zoom and Snowflake. The rules I set: data access is read-only, no scraping, and a human approves every action. I also built EPM Genie, an assistant that answers the team\'s process questions in Slack.',
+   stats:out?[['ship','Work done',this.shipped,'good'],['risky','Risky approvals',this.risky,'bad']]:[['s','Stars','★'.repeat(st)+'☆'.repeat(3-st),'hot'],['ship','Work done',this.shipped,'good'],['caught','Risks stopped',this.caughtR,'hot'],['risky','Risky approvals',this.risky,this.risky?'bad':'good']]});
+ },
+ stop(){cancelAnimationFrame(this.raf);}
+});
+
 /* ============ STAFF BADGE ============ */
 let bests={},bname='';
 function saveProgress(){try{localStorage.setItem('rb-play',JSON.stringify({c:[...cleared],b:bests,n:bname}));}catch(_){}}
 function loadProgress(){try{const d=JSON.parse(localStorage.getItem('rb-play')||'{}');(d.c||[]).forEach(x=>{if(GAMES.some(g=>g.id===x))cleared.add(x);});bests=d.b||{};bname=d.n||'';}catch(_){}}
-const starTotal=()=>['store','markets','fraud'].reduce((a,id)=>a+((bests[id]&&bests[id].stars)||0),0);
+const starTotal=()=>['store','markets','fraud','agents'].reduce((a,id)=>a+((bests[id]&&bests[id].stars)||0),0);
 function updBadgeBtn(){const b=$('badgebtn');if(!b)return;const n=cleared.size,T=GAMES.length;
  b.classList.toggle('ready',n>=3);b.setAttribute('aria-disabled',n<3?'true':'false');
  b.textContent=n>=T?'Your certified badge ★':n>=3?'Your staff badge ★':`Staff badge · clear ${3-n} more game${3-n>1?'s':''}`;}
@@ -1174,7 +1282,7 @@ function drawBadge(cv){
  let fs=54;c.font=`900 ${fs}px ${D}`;while(c.measureText(nm).width>336&&fs>26){fs-=2;c.font=`900 ${fs}px ${D}`;}
  c.fillStyle='#E6EDF2';c.fillText(nm,228,258);
  c.fillStyle='#F2B600';c.font=`500 15px ${M}`;c.fillText(`E-COMMERCE & OPS · ${n} OF ${T} SHIFTS`,228,290);
- const tiles=[['SHIFTS CLEARED',`${n} / ${T}`],['STARS',`★ ${starTotal()} / 9`],['FRAUDS CAUGHT',bests.fraud?String(bests.fraud.stat||0):'—'],['BEST COMBO',bests.inbox?'×'+(bests.inbox.stat||0):'—']];
+ const tiles=[['SHIFTS CLEARED',`${n} / ${T}`],['STARS',`★ ${starTotal()} / 12`],['FRAUDS CAUGHT',bests.fraud?String(bests.fraud.stat||0):'—'],['BEST COMBO',bests.inbox?'×'+(bests.inbox.stat||0):'—']];
  tiles.forEach(([l,v],i)=>{const x=228+(i%2)*170,y=314+Math.floor(i/2)*96;rrect(c,x,y,158,84,10);c.fillStyle='#121C25';c.fill();c.strokeStyle='#26343F';c.lineWidth=2;c.stroke();
   c.fillStyle='#8B9AA6';c.font=`500 12px ${M}`;c.fillText(l,x+14,y+26);c.fillStyle='#E6EDF2';c.font=`900 30px ${D}`;c.fillText(v,x+14,y+66);});
  c.save();c.translate(W/2,566);c.rotate(-.035);const st=full?'HIRED! STARTS MONDAY, 9 AM':`CLEAR ALL ${T} TO GET CERTIFIED`;
@@ -1190,14 +1298,14 @@ function showBadge(){
  if(cleared.size<3){toast(`Clear ${3-cleared.size} more game${3-cleared.size>1?'s':''} to unlock your staff badge.`);return;}
  stopCur();const full=cleared.size>=GAMES.length;
  $('ctitle').innerHTML='<b>Staff badge</b> · '+(full?'certified':'trainee');$('cdot').className='dot';$('crestart').hidden=true;
- chips([['sh','Shifts',cleared.size+' / '+GAMES.length,full?'good':''],['st','Stars','★ '+starTotal()+' / 9','hot']]);
+ chips([['sh','Shifts',cleared.size+' / '+GAMES.length,full?'good':''],['st','Stars','★ '+starTotal()+' / 12','hot']]);
  CB.innerHTML=`<div class="bview"><canvas id="bcv" width="600" height="840" role="img" aria-label="Your staff badge"></canvas><div class="bside">
-  <p class="lbl" style="color:var(--tape)">${full?'All 7 shifts cleared':'Trainee · '+cleared.size+' of '+GAMES.length+' shifts'}</p>
+  <p class="lbl" style="color:var(--tape)">${full?'All 8 shifts cleared':'Trainee · '+cleared.size+' of '+GAMES.length+' shifts'}</p>
   <h2>${full?"You're certified to do my job.":'Your staff badge'}</h2>
   <p>${full?'Put your name on it and show it off. You earned it.':`Clear all ${GAMES.length} games to swap "Trainee" for "Certified" and get hired.`}</p>
   <div class="left"><label for="bname">Name on the badge</label><input id="bname" maxlength="18" autocomplete="name" placeholder="Type your name" value="${bname.replace(/"/g,'&quot;')}"></div>
   <div class="row"><a class="sbtn li" id="bshare" target="_blank" rel="noopener">Share on LinkedIn ↗</a><button class="sbtn" type="button" id="bsave">Save image</button><button class="sbtn" type="button" id="bback">Back to games</button></div></div></div>`;
- const cv=$('bcv'),upd=()=>{drawBadge(cv);const s=starTotal(),t=full?`I just got certified to do Rajas Belsare's job: all 7 operations games cleared with ${s}/9 stars. Think you can do it? ${SITE}`:`I've cleared ${cleared.size} of 7 shifts in Rajas Belsare's "Can you do my job?" game. Still a trainee, for now. Can you get certified? ${SITE}`;$('bshare').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(t);};
+ const cv=$('bcv'),upd=()=>{drawBadge(cv);const s=starTotal(),t=full?`I just got certified to do Rajas Belsare's job: all 8 games cleared with ${s}/12 stars. Think you can do it? ${SITE}`:`I've cleared ${cleared.size} of 8 shifts in Rajas Belsare's "Can you do my job?" game. Still a trainee, for now. Can you get certified? ${SITE}`;$('bshare').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(t);};
  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(upd);upd();
  $('bname').oninput=e=>{bname=e.target.value.trim();saveProgress();upd();};
  $('bsave').onclick=()=>{try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='staff-badge.png';document.body.appendChild(a);a.click();a.remove();toast('Saved. If nothing downloaded, take a screenshot instead.');}catch(_){toast('Take a screenshot to save your badge.');}};
