@@ -95,23 +95,24 @@ SC.push({d:WORDS.length*WD,
      const p0=[pts[0][0],pts[0][1],R0];if(lt<.3)dot=hop(S,p0,lt/.3,100);else{const hk=seg(lt,.3,1.15)*3,a=Math.min(2,Math.floor(hk)),f=hk-a;const q=pts[a],r=pts[a+1];
        dot=lt>=1.15?[E[0],E[1],E[2]]:[lerp(q[0],r[0],f),lerp(q[1],r[1],f)-Math.sin(f*Math.PI)*110,lerp(R0,E[2],seg(lt,.9,1.15))]}}
   return dot}});
-// 4 ODOMETER ---------------------------------------------
-function odoL(){const size=V(280,320),base=V(1000,600),x0=V(100,140);F(850,size);const dw=x.measureText('0').width,sw=x.measureText('$').width;
-  const c1=x0+sw+dw/2;return{size,base,x0,dw,sw,cols:[c1,c1+dw,c1+2*dw],mx:c1+2.5*dw}}
-function pctL(){const s=V(190,190),X=V(90,140),Yb=V(1380,950);const w=tw('+87',850,s)+30;return{s,X,Yb,a:[X+w+30*s/190,Yb-135*s/190],b:[X+w+115*s/190,Yb-35*s/190]}}
+// 4 THROUGHPUT ODOMETER ----------------------------------
+function odoL(){const size=V(250,300),base=V(1000,600),x0=V(90,140);F(850,size);const dw=x.measureText('0').width,cw=x.measureText(',').width;
+  const c1=x0+dw/2,c2=x0+dw+cw+dw/2;return{size,base,x0,dw,cw,cols:[c1,c2,c2+dw,c2+2*dw],comma:x0+dw}}
+function pctL(){const s=V(190,190),X=V(90,140),Yb=V(1400,950);const w=tw('−46',850,s)+30;return{s,X,Yb,w,a:[X+w+30*s/190,Yb-135*s/190],b:[X+w+115*s/190,Yb-35*s/190]}}
 SC.push({d:3.6,
  end(){const p=pctL();return[p.b[0],p.b[1],28]},
  draw(t){const S=SC[2].end();bg(PAPER);wipe(DARK,S[0],S[1],seg(t,0,.55));
-  if(t>.35)T('My team took revenue from',V(90,140),V(560,300),DM,400,V(52,58),'P','left',oc(seg(t,.35,.65)));
+  if(t>.35)T('Tasks my team closes every month',V(90,140),V(560,300),DM,400,V(50,58),'P','left',oc(seg(t,.35,.65)));
   const L=odoL(),k=io(seg(t,.7,2.5)),col=k>=1?Y:SINK,a=oc(seg(t,.45,.75));
-  if(a>0){x.save();x.globalAlpha=a;T('$',L.x0,L.base,col,850,L.size);
-   const a1=oc(seg(t,.8,1.25));T('1',L.cols[0],L.base+(1-a1)*60,col,850,L.size,'A','center',a1);
-   const shift=(1-a1)*L.dw;wheel(L.cols[1]-shift,L.base,L.size,9,17,k,col);wheel(L.cols[2]-shift,L.base,L.size,4,15,k,col);T('M',L.mx-shift,L.base,col,850,L.size);x.restore()}
-  T('in 11 months',V(94,144),V(1100,690),DM,400,V(52,56),'P','left',oc(seg(t,2.3,2.7)));
+  if(a>0){x.save();x.globalAlpha=a;
+   wheel(L.cols[0],L.base,L.size,1,3,k,col);T(',',L.comma,L.base,col,850,L.size);
+   wheel(L.cols[1],L.base,L.size,1,7,k,col);wheel(L.cols[2],L.base,L.size,6,17,k,col);wheel(L.cols[3],L.base,L.size,2,15,k,col);x.restore()}
+  T('3.25x in 6 months',V(94,144),V(1100,690),DM,400,V(52,56),'P','left',oc(seg(t,2.3,2.7)));
   const p=pctL(),pa=oc(seg(t,2.6,3.0));
-  if(pa>0){T('+87',p.X,p.Yb,SINK,850,p.s,'A','left',pa);x.save();x.globalAlpha=pa;x.strokeStyle=SINK;x.lineWidth=22*p.s/190;x.lineCap='round';x.beginPath();x.moveTo(p.b[0]+15*p.s/190,p.a[1]-20*p.s/190);x.lineTo(p.a[0]-20*p.s/190,p.b[1]+25*p.s/190);x.stroke();x.restore()}
+  if(pa>0){T('−46',p.X,p.Yb,SINK,850,p.s,'A','left',pa);x.save();x.globalAlpha=pa;x.strokeStyle=SINK;x.lineWidth=22*p.s/190;x.lineCap='round';x.beginPath();x.moveTo(p.b[0]+15*p.s/190,p.a[1]-20*p.s/190);x.lineTo(p.a[0]-20*p.s/190,p.b[1]+25*p.s/190);x.stroke();x.restore();
+    if(LAND)T('overdue backlog',p.b[0]+70,p.Yb-20,DM,400,52,'P','left',oc(seg(t,2.8,3.2)));else T('overdue backlog',p.X+4,p.Yb+75,DM,400,50,'P','left',oc(seg(t,2.8,3.2)))}
   // dot: wipe origin -> karaoke bounce along the digit tops -> splits into the % circles
-  const top=L.base-L.size*.78,stops=[[L.cols[0],top],[L.cols[1],top],[L.cols[2],top],[L.mx+tw('M',850,L.size)*.2,top]];
+  const top=L.base-L.size*.78,stops=L.cols.map(c=>[c,top]);
   if(t<.7)return hop(S,[stops[0][0],stops[0][1]-60,28],seg(t,.2,.7),120);
   if(t<2.5){const q=seg(t,.7,2.5)*3,i=Math.min(2,Math.floor(q)),f=q-i;return[lerp(stops[i][0],stops[i+1][0],f),stops[0][1]-60-Math.abs(Math.sin(f*Math.PI))*90,28]}
   const sp=io(seg(t,2.6,3.1)),from=[stops[3][0],stops[0][1]-60];
