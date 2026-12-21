@@ -155,8 +155,8 @@ SC.push({d:3.8,
  end(){return[0,0,0]},
  draw(t){bg(PAPER);const S=SC[5].end(),fa=1-oc(seg(t,0,.35));if(fa>0){x.save();x.globalAlpha=fa;drawPortrait(9,1,false);const X=V(90,1120);T('Every one of them',X,V(1620,540),INK,600,V(56,64),'P');T('started as chaos',X,V(1700,620),INK,600,V(56,64),'P');x.restore()}
   const size=V(210,160),X=V(90,140);let qx,qb;
-  if(LAND){rise('Can you do',X,500,INK,850,size,.25,t);rise('my job',X,660,INK,850,size,.4,t);qx=X+tw('my job',850,size)+8;qb=660}
-  else{rise('Can you',X,700,INK,850,size,.25,t);rise('do my',X,890,INK,850,size,.37,t);rise('job',X,1080,INK,850,size,.49,t);qx=X+tw('job',850,size)+8;qb=1080}
+  const LN=LAND?ENDQ.land:ENDQ.port,Y0=LAND?660-(LN.length-1)*160:1080-(LN.length-1)*190;
+  LN.forEach((w,i)=>rise(w,X,Y0+i*(LAND?160:190),INK,850,size,.25+i*(LAND?.15:.12),t));qb=Y0+(LN.length-1)*(LAND?160:190);qx=X+tw(LN[LN.length-1],850,size)+8;
   const qa=oc(seg(t,.55,.8));if(qa>0){x.save();x.globalAlpha=qa;x.beginPath();x.rect(qx-10,qb-size,size,size*.8);x.clip();T('?',qx,qb,INK,850,size);x.restore()}
   const qw=tw('?',850,size),Q=[qx+qw*.5,qb-size*.075,size*.085];
   const NX=V(90,1220),NY=V(1320,420);
@@ -177,7 +177,8 @@ function sampleText(str,size,step){const c=document.createElement('canvas');c.wi
 function prepHT(img){HT=[];const c=document.createElement('canvas'),g=c.getContext('2d');c.width=HN;c.height=HN;g.drawImage(img,95,15,370,370,0,0,HN,HN);const d=g.getImageData(0,0,HN,HN).data;const Lm=[];
   for(let k=0;k<HN*HN;k++)Lm.push((.299*d[k*4]+.587*d[k*4+1]+.114*d[k*4+2])/255);const s=Lm.slice().sort((a,b)=>a-b),lo=s[Math.floor(s.length*.04)],hi=s[Math.floor(s.length*.9)];
   for(let j=0;j<HN;j++)for(let i=0;i<HN;i++){const l=cl((Lm[j*HN+i]-lo)/(hi-lo));const dx=(i-HN*.5)/(HN*.5),dy=(j-HN*.46)/(HN*.6);const m=cl(1.45-Math.hypot(dx*1.1,dy)*1.15);HT.push({i,j,v:Math.pow(1-l,1.25)*m})}}
-async function init(cv,o){LAND=!!o.land;W=cv.width=LAND?1920:1080;H=cv.height=LAND?1080:1920;x=cv.getContext('2d');FAM=o.fams;R0=30;
+let ENDQ={land:['Can you do','my job'],port:['Can you','do my','job']};
+async function init(cv,o){if(o.endq)ENDQ=o.endq;LAND=!!o.land;W=cv.width=LAND?1920:1080;H=cv.height=LAND?1080:1920;x=cv.getContext('2d');FAM=o.fams;R0=30;
   STARTS=[];DUR=0;SC.forEach(s=>{STARTS.push(DUR);DUR+=s.d});
   try{await Promise.all([`850 100px ${FAM.A}`,`900 100px ${FAM.A}`,`500 20px ${FAM.M}`,`400 20px ${FAM.P}`,`600 20px ${FAM.P}`].map(f=>document.fonts.load(f)))}catch(e){}
   TEN=sampleText('10',640,30);if(!HT.length){const img=new Image();img.src=o.photo;try{await img.decode();prepHT(img)}catch(e){}}
