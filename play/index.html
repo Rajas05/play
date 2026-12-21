@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="Job simulator · Rajas Belsare">
+<meta property="og:title" content="Rajas Belsare · Can you do my job?">
 <meta property="og:description" content="Eight quick games from my work in e-commerce and operations. Pick one and see if you can do my job.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rajasbelsare.com/play/">
 <meta property="og:image" content="https://rajasbelsare.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Job simulator: eight playable games by Rajas Belsare">
+<meta property="og:image:alt" content="Can you do my job? Eight playable games by Rajas Belsare">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rajasbelsare.com/og.jpg">
 <meta name="author" content="Rajas Belsare">
 <meta name="theme-color" content="#F2B600">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2B600'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='900' font-size='16' fill='%2313202A'%3ERB%3C/text%3E%3C/svg%3E">
-<title>Job simulator · Rajas Belsare</title>
-<meta name="description" content="Job simulator: eight quick games from Rajas Belsare's work in e-commerce and operations.">
+<title>Rajas Belsare · Can you do my job?</title>
+<meta name="description" content="Can you do my job? Eight quick games from Rajas Belsare's work in e-commerce and operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
@@ -537,7 +537,7 @@ footer.base{font-size:14px}
     <div class="topright"><div class="modes" role="group" aria-label="View"><button type="button" data-m="play" aria-pressed="true">Play the games</button><button type="button" data-m="quick" aria-pressed="false">30-second version</button></div><a class="btn ghost" href="https://rajasbelsare.com/resume.pdf" target="_blank" rel="noopener">Download resume ↗</a></div>
   </div>
   <div class="head">
-    <h1><span>Job</span><span class="tape">simulator</span></h1>
+    <h1><span>Can you do</span><span class="tape">my job?</span></h1>
     <div>
       <div class="hello"><figure class="snap"><img src="/img/beach-240.webp" alt="Rajas Belsare smiling at the beach at sunset" width="112" height="112"><span class="tp"></span></figure><div><p class="hi">Hi, I'm Rajas.</p><p class="hi-sub">Team lead at Pattern, Pune</p></div></div>
       <p class="intro">Eight quick games, each one a real piece of my job: running Amazon stores across Europe, clearing a Monday inbox, firefighting five cities. Pick one. No experience needed.</p>
@@ -747,7 +747,7 @@ function reveal(g,{kicker,line,story,stats,result='win',stars,vs}){
   const next=GAMES[(GAMES.indexOf(g)+1)%GAMES.length];
   const stamp={win:'You win!',close:'So close!',lose:'Game over'}[result];
   const beat=!!(vs&&vs.beat);const what=(beat?`I matched Rajas's own score (${RAJ[g.id]}) on "${g.name}"`:null)||(stars!==undefined?`I got ${'★'.repeat(stars)}${'☆'.repeat(3-stars)} (${stars}/3 stars) on "${g.name}"`:result==='win'?`I beat "${g.name}"`:result==='close'?`I nearly beat "${g.name}"`:`"${g.name}" beat me`);
-  const brag=`${what} in Rajas Belsare's Job simulator: 8 one-minute games built from his real work in e-commerce and operations. Can you do better? ${SITE}/play/#${g.id}`;
+  const brag=`${what} in Rajas Belsare's "Can you do my job?" game: 8 one-minute games built from his real work in e-commerce and operations. Can you do better? ${SITE}/play/#${g.id}`;
   CB.innerHTML=`<div class="reveal"><div class="stamp ${result}">${stamp}${stars!==undefined?`<span class="st">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span>`:''}</div><p class="kicker lbl">${kicker}</p><p class="rv-1">${line}</p><p class="rv-2"><span>That's exactly what I do.</span></p><p class="rv-3">${story}</p>${result!=='win'&&TIPS[g.id]?`<div class="lesson"><span class="lbl">How I'd play it</span>${TIPS[g.id]}</div>`:''}<div class="vsr">${beat?`<span class="w">🏆 You matched Rajas's score</span><b>${RAJ[g.id]}</b>`:`<span class="l">Beat Rajas</span><b>${RAJ[g.id]}</b><span>Not this time. One more go?</span>`}</div>
    <div class="row"><button class="sbtn primary" type="button" id="rv-next">Next game: ${next.name} →</button>${cleared.size>=3?`<button class="sbtn${newBadge?' unl':''}" type="button" id="rv-badge">${cleared.size>=GAMES.length?'Get your certified badge':'See your staff badge'}${newBadge?' ★ new':''}</button>`:''}<button class="sbtn" type="button" id="rv-again">Play again</button><a class="sbtn" href="${RESUME}" target="_blank" rel="noopener">Download resume ↗</a></div>
    <div class="share"><span class="lbl">Share your score</span><a class="sbtn li" href="https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(brag)}" target="_blank" rel="noopener">Share on LinkedIn ↗</a><a class="sbtn" href="https://wa.me/?text=${encodeURIComponent(brag)}" target="_blank" rel="noopener">WhatsApp ↗</a><button class="sbtn" type="button" id="rv-copy">Copy text</button></div></div>`;
@@ -1330,7 +1330,7 @@ function showBadge(){
   <p>${full?'Put your name on it and show it off. You earned it.':`Clear all ${GAMES.length} games to swap "Trainee" for "Certified" and get hired.`}</p>
   <div class="left"><label for="bname">Name on the badge</label><input id="bname" maxlength="18" autocomplete="name" placeholder="Type your name" value="${bname.replace(/"/g,'&quot;')}"></div>
   <div class="row"><a class="sbtn li" id="bshare" target="_blank" rel="noopener">Share on LinkedIn ↗</a><button class="sbtn" type="button" id="bsave">Save image</button><button class="sbtn" type="button" id="bback">Back to games</button></div></div></div>`;
- const cv=$('bcv'),upd=()=>{drawBadge(cv);const s=starTotal(),t=full?`I just got certified to do Rajas Belsare's job: all 8 games cleared with ${s}/12 stars. Think you can do it? ${SITE}/play/`:`I've cleared ${cleared.size} of 8 shifts in Rajas Belsare's Job simulator. Still a trainee, for now. Can you get certified? ${SITE}/play/`;$('bshare').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(t);};
+ const cv=$('bcv'),upd=()=>{drawBadge(cv);const s=starTotal(),t=full?`I just got certified to do Rajas Belsare's job: all 8 games cleared with ${s}/12 stars. Think you can do it? ${SITE}/play/`:`I've cleared ${cleared.size} of 8 shifts in Rajas Belsare's "Can you do my job?" game. Still a trainee, for now. Can you get certified? ${SITE}/play/`;$('bshare').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(t);};
  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(upd);upd();
  $('bname').oninput=e=>{bname=e.target.value.trim();saveProgress();upd();};
  $('bsave').onclick=()=>{try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='staff-badge.png';document.body.appendChild(a);a.click();a.remove();toast('Saved. If nothing downloaded, take a screenshot instead.');}catch(_){toast('Take a screenshot to save your badge.');}};
