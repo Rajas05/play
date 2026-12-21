@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ten years of turning chaos into order · Rajas Belsare</title>
+<meta name="description" content="Rajas Belsare: ten years in e-commerce and operations, told one dot at a time. Scroll to play.">
+<meta property="og:title" content="Ten years of turning chaos into order">
+<meta property="og:description" content="Rajas Belsare's story, told one dot at a time. Scroll to play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajasbelsare.com/story/">
+<meta property="og:image" content="https://rajasbelsare.com/story/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E7EBEE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#E7EBEE;transition:background .25s;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#13202A}
+#track{height:1100vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+@media (max-aspect-ratio:9/16){canvas{width:100%;height:auto}}
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;z-index:3;pointer-events:none}
+.top a{pointer-events:auto;font-size:14px;font-weight:600;color:#13202A;text-decoration:none;background:rgba(231,235,238,.88);border:1px solid #C2CBD2;border-radius:999px;padding:10px 14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+#hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:14px;color:#55636E;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s;pointer-events:none;z-index:2}
+#hint i{width:10px;height:10px;border-radius:50%;background:#F2B600;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+#endcta{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);display:flex;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:3;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px)}
+#endcta.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#endcta a{font-weight:600;font-size:16px;text-decoration:none;border-radius:12px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;border:2px solid #13202A;color:#13202A;background:#E7EBEE}
+#endcta a.go{background:#13202A;color:#E7EBEE}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#hint i{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">← rajasbelsare.com</a><a href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
+<main>
+<h1 class="sr">Ten years of turning chaos into order: Rajas Belsare</h1>
+<div class="sr"><p>Hi, I'm Rajas Belsare, e-commerce and operations, Pune. In e-commerce, I ship, stock, sell, scale, fix, lead, automate and deliver. My team took revenue from $94M to $175M in 11 months, up 87%. 17 people on my team, up from 12. 30 brands across 10 European marketplaces. 12+ AI agents, with a human approving every action. Can you do my job? Play 8 one-minute games at rajasbelsare.com.</p></div>
+<div id="track"><div class="stage"><canvas id="c" width="1080" height="1920" aria-hidden="true"></canvas></div></div>
+</main>
+<div id="hint"><span>Scroll to play</span><i></i></div>
+<div id="endcta"><a class="go" href="/">Play the 8 games →</a><a href="/resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<script>
+
+const cv=document.getElementById('c'),x=cv.getContext('2d'),W=1080,H=1920;
+const PAPER='#E7EBEE',INK='#13202A',Y='#F2B600',DARK='#0B1218',MUTE='#55636E',DM='#8B9AA6',SINK='#E6EDF2';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>cl((t-a)/(b-a));
+const io=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},oc=t=>{t=cl(t);return 1-Math.pow(1-t,3)},ic=t=>{t=cl(t);return t*t*t};
+const ob=t=>{t=cl(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const bounce=t=>{t=cl(t);const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
+function hash(i,j=0){const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
+const FAM={A:'Archivo',M:'"IBM Plex Mono"',P:'"IBM Plex Sans"'};function F(w,s,f='A'){x.font=`${w} ${s}px ${FAM[f]||f}`}
+function T(s,X,Yy,col,w,size,f='A',al='left',a=1){if(a<=0)return;x.save();x.globalAlpha*=a;F(w,size,f);x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(s,X,Yy);x.restore()}
+function D(X,Yy,r,col=Y,sx=1,sy=1){if(r<=0)return;x.save();x.translate(X,Yy);x.scale(sx,sy);x.beginPath();x.arc(0,0,r,0,7);x.fillStyle=col;x.fill();x.restore()}
+function bg(c){x.fillStyle=c;x.fillRect(0,0,W,H)}
+function rise(s,X,Yy,col,w,size,t0,t,f='A',al='left'){const k=oc(seg(t,t0,t0+.4));T(s,X,Yy+(1-k)*50,col,w,size,f,al,k)}
+// letters laid out for a word, with per-letter centres
+function lay(word,size,w=850){F(w,size);const ws=[...word].map(c=>x.measureText(c).width);const tot=ws.reduce((a,b)=>a+b,0);let X=(W-tot)/2;return [...word].map((c,i)=>{const o={c,x:X,w:ws[i],cx:X+ws[i]/2};X+=ws[i];return o})}
+function L(o,X,Yy,size,col=INK,rot=0,sc=1,a=1,w=850){if(a<=0)return;x.save();x.globalAlpha*=a;x.translate(X+o.w/2,Yy);x.rotate(rot);x.scale(sc,sc);F(w,size);x.fillStyle=col;x.textAlign='center';x.fillText(o.c,0,0);x.restore()}
+function dotless_i(X,Yy,size,col=INK){x.save();x.beginPath();x.rect(X-size,Yy-size*.58,size*2,size);x.clip();F(850,size);x.fillStyle=col;x.textAlign='center';x.fillText('i',X,Yy);x.restore()} // dotless i so our dot can be the tittle
+// ---------- shape samplers ----------
+let TEN=[],HT=[];const HN=64;
+function sampleText(str,size,step){const c=document.createElement('canvas');c.width=W;c.height=900;const g=c.getContext('2d');g.font=`900 ${size}px Archivo`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#000';g.fillText(str,W/2,450);const d=g.getImageData(0,0,W,900).data;const P=[];
+  for(let yy=step/2;yy<900;yy+=step)for(let xx=step/2;xx<W;xx+=step){if(d[(Math.floor(yy)*W+Math.floor(xx))*4+3]>128)P.push([xx,yy-450])}return P}
+function prepHT(img){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=HN;c.height=HN;g.drawImage(img,95,15,370,370,0,0,HN,HN);const d=g.getImageData(0,0,HN,HN).data;const Lm=[];
+  for(let k=0;k<HN*HN;k++)Lm.push((.299*d[k*4]+.587*d[k*4+1]+.114*d[k*4+2])/255);const s=Lm.slice().sort((a,b)=>a-b),lo=s[Math.floor(s.length*.04)],hi=s[Math.floor(s.length*.9)];
+  for(let j=0;j<HN;j++)for(let i=0;i<HN;i++){const l=cl((Lm[j*HN+i]-lo)/(hi-lo));const dx=(i-HN*.5)/(HN*.5),dy=(j-HN*.46)/(HN*.6);const m=cl(1.45-Math.hypot(dx*1.1,dy)*1.15);HT.push({i,j,v:Math.pow(1-l,1.25)*m})}}
+// ---------- scenes ----------
+// S1 hook: one dot -> chaos -> snaps into "10" -> collapses back to one dot
+function s1(t){bg(PAPER);
+  const n=TEN.length,cy=820;
+  if(t<.55){const k=bounce(seg(t,0,.55));D(540,lerp(-60,cy,k),34);return}
+  const ex=seg(t,.55,1.25),sn=io(seg(t,1.25,2.0)),col=io(seg(t,2.75,3.2));
+  for(let i=0;i<n;i++){const a=hash(i)*6.283,sp=200+hash(i,3)*700;
+    const cxp=540+Math.cos(a)*sp*oc(ex)+Math.sin(t*7+i)*40*(1-sn),cyp=cy+Math.sin(a)*sp*oc(ex)*1.3+Math.cos(t*6+i*1.7)*40*(1-sn);
+    let px=lerp(cxp,TEN[i][0],sn),py=lerp(cyp,cy+TEN[i][1],sn);
+    px=lerp(px,540,col);py=lerp(py,cy,col);
+    const r=lerp(lerp(34,10,oc(ex)),11,sn)*(1-col)+col*(i===0?34:0);
+    D(px,py,r,i%9===0?Y:(sn>.5?INK:Y))}
+  if(col>.98)D(540,cy,34);
+  rise('years of turning',90,1330,MUTE,400,60,1.9,t,'P');rise('chaos into order.',90,1410,INK,600,72,2.05,t,'P');
+  // fade copy as dots collapse
+  if(col>0){x.globalAlpha=col;x.fillStyle=PAPER;x.fillRect(0,1250,W,300);x.globalAlpha=1}
+}
+// S2: dot becomes the dot of the i in "Hi", then the full stop
+function s2(t){bg(PAPER);
+  F(850,330);const hw=x.measureText('H').width,iw=x.measureText('i').width,X0=90,base=1000;
+  T('H',X0,base,INK,850,330,'A','left',oc(seg(t,.05,.3)));
+  x.save();x.globalAlpha=oc(seg(t,.15,.4));dotless_i(X0+hw+iw/2,base,330);x.restore();
+  const ix=X0+hw+iw/2,iy=base-250;
+  // dot falls from centre (540,820) into the tittle with squash
+  const k=seg(t,0,.45);let dx=lerp(540,ix,io(k)),dy=lerp(820,iy,io(k));const sq=t>.45&&t<.6?1-Math.sin(seg(t,.45,.6)*Math.PI)*.35:1;
+  // then hops to be the full stop after "Belsare"
+  const hop=seg(t,1.25,1.7);F(850,150);const bw=x.measureText('Belsare').width;const fx=90+bw+26,fy=1330;
+  if(hop>0){dx=lerp(ix,fx,io(hop));dy=lerp(iy,fy,io(hop))-Math.sin(hop*Math.PI)*260}
+  D(dx,dy,30,Y,1/sq,sq);
+  rise("I'm Rajas",90,1170,INK,850,150,.6,t);rise('Belsare',90,1330,INK,850,150,.8,t);
+}
+// S3: word puns. label stays, word swaps every 1.2s
+const WORDS=['ship','stock','sell','scale','fix','lead','automate','deliver'];const WD=1.22;
+function s3(t){bg(PAPER);T('In e-commerce, I',90,600,MUTE,400,56,'P','left',oc(seg(t,0,.3)));
+  const i=Math.min(WORDS.length-1,Math.floor(t/WD)),lt=t-i*WD,w=WORDS[i],size=w.length>6?200:270,base=1000;
+  const ins=oc(seg(lt,0,.25)),out=i<WORDS.length-1?ic(seg(lt,WD-.16,WD)):0;
+  x.save();x.translate(0,-out*120);x.globalAlpha=1-out;
+  const P=lay(w,size);
+  if(w==='ship'){ // letters arrive on a conveyor, parcel rides along
+    const belt=base+30;x.fillStyle=INK;x.fillRect(120,belt,840,14);for(let k=0;k<9;k++){const rx=150+k*95;x.beginPath();x.arc(rx,belt+34,16,0,7);x.strokeStyle=INK;x.lineWidth=6;x.stroke();x.beginPath();x.moveTo(rx,belt+34);x.lineTo(rx+Math.cos(lt*14)*14,belt+34+Math.sin(lt*14)*14);x.stroke()}
+    P.forEach((o,k)=>{const a=oc(seg(lt,k*.07,.35+k*.07));L(o,lerp(-300,o.x,a),base,size)});
+    const px=lerp(-80,P[3].x+P[3].w+70,oc(seg(lt,.15,.8)));x.fillStyle=Y;x.fillRect(px-40,belt-80,80,80);x.fillStyle=INK;x.fillRect(px-6,belt-80,12,80);}
+  else if(w==='stock'){P.forEach((o,k)=>{const d=bounce(seg(lt,k*.08,.45+k*.08));L(o,o.x,lerp(base-900,base,d),size,INK,(1-d)*.3*(k%2?1:-1))});
+    const k=P[4],d=bounce(seg(lt,.55,.95));x.fillStyle=Y;x.fillRect(k.cx-45,lerp(base-1100,base-size*.72-90,d),90,90);}
+  else if(w==='sell'){P.forEach((o,k)=>{const isL=k>=2;const g=isL?oc(seg(lt,.25+(k-2)*.15,.7+(k-2)*.15)):1;
+      x.save();x.translate(o.x+o.w/2,base);x.scale(1,isL?lerp(1,k===2?1.45:1.9,g):1);x.translate(-(o.x+o.w/2),-base);L(o,o.x,base,size,isL?INK:INK,0,1,ins);x.restore()});
+    const l2=P[3],top=base-size*.73*lerp(1,1.9,oc(seg(lt,.4,.85)));D(l2.cx,top-40,30);}
+  else if(w==='scale'){let X=150;const sizes=[90,130,180,235,300].map(s=>s*lerp(.4,1,oc(seg(lt,0,.7))));F(850,10);
+    sizes.forEach((s,k)=>{F(850,s);const cw=x.measureText(w[k]).width;T(w[k],X,base,INK,850,s,'A','left',oc(seg(lt,k*.06,.2+k*.06)));X+=cw});D(X+30,base-10,lerp(8,34,oc(seg(lt,.2,.8))));}
+  else if(w==='fix'){const fixed=io(seg(lt,.55,.8));P.forEach((o,k)=>{const r=(1-fixed)*(hash(k,9)-.5)*.9,dy=(1-fixed)*(hash(k,4)-.5)*160;
+      if(o.c==='i'){x.save();x.translate(0,dy);dotless_i(o.cx,base,size);x.restore()}else L(o,o.x,base+dy,size,INK,r)});
+    const ii=P[1],dk=seg(lt,.2,.55);D(lerp(980,ii.cx,io(dk)),lerp(500,base-size*.73,io(dk)),26);}
+  else if(w==='lead'){ // dot runs ahead, letters follow like a team
+    const lx=lerp(-100,P[3].x+P[3].w+70,oc(seg(lt,0,.55)));D(lx,base-60,30);
+    P.forEach((o,k)=>{const fol=oc(seg(lt,.05+(3-k)*.06,.5+(3-k)*.06));const sx=lerp(-400-k*120,o.x,fol);L(o,sx,base+Math.sin(lt*18+k)*8*(1-fol),size)});}
+  else if(w==='automate'){const n=Math.floor(cl(lt/.6)*w.length);let shown=P.slice(0,n);shown.forEach((o,k)=>{if(o.c==='o'){x.save();x.beginPath();x.arc(o.cx,base-size*.36,size*.27,0,7);x.lineWidth=size*.12;x.strokeStyle=INK;x.stroke();x.restore();const bl=Math.abs(Math.sin(lt*7))>.95?.15:1;D(o.cx,base-size*.36,size*.11,Y,1,bl)}else L(o,o.x,base,size)});
+    if(n<w.length&&Math.floor(lt*6)%2===0){const c=P[Math.min(n,w.length-1)];x.fillStyle=INK;x.fillRect(c.x+2,base-size*.75,10,size*.85)}}
+  else if(w==='deliver'){P.forEach((o,k)=>{if(o.c==='i')dotless_i(o.cx,base,size);else L(o,o.x,base,size,INK,0,1,oc(seg(lt,k*.04,.2+k*.04)))});
+    // dot hops letter to letter along a route, lands as the tittle of i
+    const hops=[0,1,2,3],ii=P[3];const hk=seg(lt,.15,.95),seg4=hk*3,a=Math.min(2,Math.floor(seg4)),f=seg4-a;
+    const pts=[[P[0].cx,base-size*.95],[P[1].cx,base-size*.8],[P[2].cx,base-size*.95],[ii.cx,base-size*.73]];
+    const p0=pts[a],p1=pts[a+1]||pts[3];const dx=lerp(p0[0],p1[0],f),dy=lerp(p0[1],p1[1],f)-Math.sin(f*Math.PI)*110;
+    // dashed route
+    x.setLineDash([10,14]);x.strokeStyle='rgba(19,32,42,.35)';x.lineWidth=5;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<4;k++){const q=pts[k-1],r=pts[k];x.quadraticCurveTo((q[0]+r[0])/2,Math.min(q[1],r[1])-200,r[0],r[1])}x.stroke();x.setLineDash([]);
+    D(hk>=1?ii.cx:dx,hk>=1?pts[3][1]:dy,size*.12);}
+  x.restore();
+  // progress pips like a playlist
+  for(let k=0;k<WORDS.length;k++)D(90+k*40,1780,k===i?10:6,k<=i?INK:'rgba(19,32,42,.25)');
+}
+// S4 odometer: $94M -> $175M
+function wheel(X,Yy,size,from,to,k,col){const v=lerp(from,to,k);x.save();x.beginPath();x.rect(X-size*.36,Yy-size*.78,size*.72,size*.86);x.clip();
+  const fl=Math.floor(v),fr=v-fl;for(let d=fl;d<=fl+1;d++){T(String(((d%10)+10)%10),X,Yy+(d-v)*size*.9,col,850,size,'A','center')}x.restore()}
+function s4(t){bg(DARK);T('My team took revenue from',90,560,DM,400,52,'P','left',oc(seg(t,0,.3)));
+  const k=io(seg(t,.6,2.4)),size=280,base=1000;const col=k>=1?Y:SINK;F(850,size);const dw=x.measureText('0').width,sw=x.measureText('$').width;
+  const a1=oc(seg(t,.75,1.2));const x0=100;
+  T('$',x0,base,col,850,size);
+  let cx=x0+sw+dw/2;T('1',cx,base+(1-a1)*60,col,850,size,'A','center',a1);cx+=dw*a1;
+  const c2=x0+sw+dw/2+dw*a1*0;wheel(cx,base,size,9,17,k,col);cx+=dw;wheel(cx,base,size,4,15,k,col);cx+=dw/2;
+  T('M',cx,base,col,850,size);
+  T('in 11 months',94,1100,DM,400,52,'P','left',oc(seg(t,2.2,2.6)));
+  const p=oc(seg(t,2.4,2.9));if(p>0){T('+87',90,1380,SINK,850,190,'A','left',p);F(850,190);const w=x.measureText('+87').width+30;x.save();x.globalAlpha=p;x.strokeStyle=SINK;x.lineWidth=22;x.lineCap='round';x.beginPath();x.moveTo(90+w+130,1225);x.lineTo(90+w+10,1370);x.stroke();x.restore();D(90+w+30,1245,28*p);D(90+w+115,1345,28*p)}
+}
+// S5 mitosis: dots split, numbers count
+const STATS=[[17,'people on my team','from 12'],[30,'brands','10 European marketplaces'],[12,'AI agents','a human approves every action']];
+function s5(t){bg(DARK);const i=Math.min(2,Math.floor(t/1.45)),lt=t-i*1.45,st=STATS[i];
+  const n=st[0],prev=i?STATS[i-1][0]:1,sp=oc(seg(lt,0,.55));const cols=6,cell=150,ox=540-(cols-1)*cell/2,oy=760;
+  for(let k=0;k<Math.max(n,prev);k++){const tx=ox+(k%cols)*cell,ty=oy+Math.floor(k/cols)*cell;const parent=Math.floor(k/2);const pxp=ox+(parent%cols)*cell,pyp=oy+Math.floor(parent/cols)*cell;
+    const alive=k<n?1:1-sp,src=k<prev;const X=src?tx:lerp(pxp,tx,sp),Yy=src?ty:lerp(pyp,ty,sp);const r=(k<n?(src?1:sp):alive)*30;D(X,Yy,r,(i===0&&k>=12)||(i===2&&k===0)?Y:SINK)}
+  const kk=oc(seg(lt,.1,.4));T(String(n>prev?Math.round(lerp(prev,n,oc(seg(lt,0,.5)))):n)+(i===2?'+':''),90,1560,SINK,850,200,'A','left',kk);
+  T(st[1],94,1640,SINK,600,58,'P','left',kk);T(st[2],94,1710,DM,400,46,'P','left',kk);
+}
+// S6 dots -> halftone portrait
+function s6(t){const lt=seg(t,0,.6);bg(DARK);if(lt>0){x.globalAlpha=io(lt);bg(PAPER);x.globalAlpha=1}
+  const m=io(seg(t,0,1.4)),cell=W/HN*.94,ox=(W-cell*HN)/2,oy=320;
+  HT.forEach((p,k)=>{const gx=ox+p.i*cell+cell/2,gy=oy+p.j*cell+cell/2;const sx=lerp(540+(hash(k)-.5)*1400,gx,m),sy=lerp(1000+(hash(k,2)-.5)*1600,gy,m);const r=Math.max(cell*.5*Math.sqrt(p.v)*m,(1-m)*(p.v>.05?4:0));if(r>.5)D(sx,sy,r,m<.5?SINK:INK)});
+  rise('Every one of them',90,1620,INK,600,56,1.4,t,'P');rise('started as chaos.',90,1700,INK,600,56,1.55,t,'P');
+}
+// S7 question mark whose dot is our dot
+function qmark(X,Yy,size,a){x.save();x.globalAlpha=a;x.beginPath();x.rect(X-10,Yy-size,size,size*.8);x.clip();T('?',X,Yy,INK,850,size);x.restore()}
+function s7(t){bg(PAPER);const size=210;
+  rise('Can you',90,700,INK,850,size,0,t);rise('do my',90,890,INK,850,size,.12,t);rise('job',90,1080,INK,850,size,.24,t);
+  F(850,size);const jw=x.measureText('job').width,qx=90+jw+8,qb=1080;qmark(qx,qb,size,oc(seg(t,.35,.6)));F(850,size);const qw=x.measureText('?').width;
+  const k=bounce(seg(t,.5,1.1));D(qx+qw*.5,lerp(-80,qb-size*.075,k),size*.085);
+  rise('Rajas Belsare',90,1320,INK,850,96,1.3,t);rise('E-commerce & operations, Pune',94,1390,MUTE,400,44,1.45,t,'P');
+  const k3=oc(seg(t,1.7,2.1));x.save();x.globalAlpha=k3;x.beginPath();x.roundRect(90,1500,600,100,14);x.fillStyle=Y;x.fill();x.restore();T('rajasbelsare.com',120,1568,INK,500,50,'M','left',k3);
+  T('8 games. About a minute each.',94,1680,MUTE,400,44,'P','left',oc(seg(t,2.0,2.4)));
+}
+const S=[[0,3.2,s1],[3.2,5.3,s2],[5.3,5.3+WORDS.length*WD,s3]];let t0=5.3+WORDS.length*WD;
+S.push([t0,t0+3.4,s4]);t0+=3.4;S.push([t0,t0+4.35,s5]);t0+=4.35;S.push([t0,t0+2.6,s6]);t0+=2.6;S.push([t0,t0+3.6,s7]);t0+=3.6;
+const DUR=t0;
+function frame(Tt){x.setTransform(1,0,0,1,0,0);const s=S.find(q=>Tt>=q[0]&&Tt<q[1])||S[S.length-1];s[2](Tt-s[0]);
+  }
+// ---------- scroll driver ----------
+const track=document.getElementById('track'),hint=document.getElementById('hint'),endc=document.getElementById('endcta');
+let cur=0,target=0,ok=false;
+function prog(){const r=track.getBoundingClientRect(),max=track.offsetHeight-innerHeight;return cl(-r.top/max)}
+function tick(){target=.545+prog()*(DUR-.545);cur+=(target-cur)*0.18;if(Math.abs(target-cur)<.002)cur=target;
+  if(ok){frame(cur);const sc=S.find(q=>cur>=q[0]&&cur<q[1])||S[S.length-1];const dk=sc[2]===s4||sc[2]===s5||(sc[2]===s6&&cur-sc[0]<.3);document.body.style.background=dk?DARK:PAPER;
+    hint.style.opacity=cur<.75?1:0;endc.classList.toggle('on',cur>DUR-1.2)}
+  requestAnimationFrame(tick)}
+(async()=>{try{await Promise.all(['850 100px Archivo','900 100px Archivo','500 20px "IBM Plex Mono"','400 20px "IBM Plex Sans"','600 20px "IBM Plex Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+  TEN=sampleText('10',640,30);const img=new Image();img.src='/img/beach.webp';try{await img.decode();prepHT(img)}catch(e){}
+  ok=true;cur=target=.545;frame(cur)})();
+requestAnimationFrame(tick);
+window.__frame=frame;window.__DUR=DUR;
+
+</script>
+</body>
+</html>
