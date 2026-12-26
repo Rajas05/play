@@ -18,8 +18,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#E7EBEE;transition:background .25s;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#13202A}
-#track{height:1100vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+html,body{height:100%;overflow:hidden;overscroll-behavior-x:none}
+#track{position:relative;touch-action:pinch-zoom}
+#bar{position:fixed;right:5px;top:50%;height:120px;width:3px;margin-top:-60px;border-radius:3px;background:rgba(130,142,151,.35);overflow:hidden;z-index:2;pointer-events:none}
+#bar i{display:block;width:100%;height:100%;background:#F2B600;transform-origin:top;transform:scaleY(0)}
+.stage{position:relative;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 canvas{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
 @media (max-aspect-ratio:9/16){canvas{width:100%;height:auto}}
 body.land canvas{width:100%;height:auto;max-height:100%}
@@ -35,6 +38,7 @@ body.land canvas{width:100%;height:auto;max-height:100%}
 #endcta.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #endcta a{font-weight:600;font-size:16px;text-decoration:none;border-radius:12px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;border:2px solid #13202A;color:#13202A;background:#E7EBEE}
 #endcta a.go{background:#13202A;color:#E7EBEE}
+@media (max-width:440px){#endcta{flex-wrap:nowrap;gap:8px;bottom:calc(14px + env(safe-area-inset-bottom))}#endcta a{font-size:14px;padding:0 12px;min-height:46px;white-space:nowrap}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#hint i{animation:none}}
 </style>
@@ -46,7 +50,8 @@ body.land canvas{width:100%;height:auto;max-height:100%}
 <div class="sr"><p>Hi, I'm Rajas Belsare, e-commerce and operations, Pune. In e-commerce, I ship, stock, sell, scale, fix, lead, automate and deliver. My team now closes 3,775 tasks a month, up from 1,162: 3.25x in 6 months, with the overdue backlog down 46%. 17 people on my team, up from 12. 30 brands across 10 European marketplaces. 12+ AI agents, with a human approving every action. Up for it? Play 8 one-minute games at rajasbelsare.com/play.</p></div>
 <div id="track"><div class="stage"><canvas id="c" width="1080" height="1920" aria-hidden="true"></canvas></div></div>
 </main>
-<div id="hint"><span>Scroll to play</span><i></i></div>
+<div id="bar" aria-hidden="true"><i></i></div>
+<div id="hint"><span>Swipe or scroll</span><i></i></div>
 <div id="endcta"><a class="go" href="/play/">Play the 8 games →</a><a href="/resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
 <script src="/story/story.js"></script>
 <script>
@@ -57,10 +62,29 @@ let land=null,ok=false,cur=.545,target=.545,DUR=30;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 async function setup(){const L=innerWidth/innerHeight>1.05;if(L===land)return;land=L;ok=false;document.body.classList.toggle('land',L);
   DUR=await STORY.init(cv,{land:L,fams:FAMS,photo:'/img/beach.webp',endq:{land:['Up for','it'],port:['Up for','it']}});ok=true;STORY.frame(cur)}
-function prog(){const r=track.getBoundingClientRect(),max=track.offsetHeight-innerHeight;return cl(-r.top/max,0,1)}
-function tick(){target=.545+prog()*(DUR-.545);cur+=(target-cur)*.18;if(Math.abs(target-cur)<.002)cur=target;
-  if(ok){STORY.frame(cur);document.body.style.background=STORY.bgAt(cur);hint.style.opacity=cur<.75?1:0;endc.classList.toggle('on',cur>DUR-1.2)}
+// One swipe, wheel turn or key = one stop. The story then plays to that stop at its own pace, however hard you swiped.
+const STOPS=[.545,3.15,5.1,9.95,14.75,18.3,20.3,21.7,23.1,25.7,29.75],LAST=STOPS.length-1;
+const still=matchMedia('(prefers-reduced-motion:reduce)'),fill=document.querySelector('#bar i');
+let idx=0,vel=0,then=0;
+const go=n=>{idx=cl(n,0,LAST)};
+function tick(now){const dt=Math.min(.1,(now-then)/1000||0);then=now;target=STOPS[idx];
+  const gap=target-cur;
+  if(still.matches)cur=target;
+  else if(gap){const want=gap>0?1.1*Math.max(1,gap/4.2):-Math.max(3,-gap/.5);vel+=(want-vel)*(1-Math.exp(-dt*10));const n=cur+vel*dt;cur=(gap>0?n>=target:n<=target)?target:n}
+  else vel=0;
+  if(ok){STORY.frame(cur);document.body.style.background=STORY.bgAt(cur);hint.style.opacity=idx===0&&cur<.75?1:0;endc.classList.toggle('on',idx===LAST&&cur>DUR-1.2);fill.style.transform='scaleY('+(cur-STOPS[0])/(STOPS[LAST]-STOPS[0])+')'}
   requestAnimationFrame(tick)}
+// touch: act as soon as the swipe is clear, once per swipe
+let ty=null,tx=0;
+track.addEventListener('touchstart',e=>{ty=e.touches.length===1?e.touches[0].clientY:null;tx=e.touches[0].clientX},{passive:true});
+track.addEventListener('touchmove',e=>{if(ty===null||e.touches.length>1)return;const d=ty-e.touches[0].clientY,w=Math.abs(tx-e.touches[0].clientX);if(Math.abs(d)>26&&Math.abs(d)>w){ty=null;go(idx+(d>0?1:-1))}},{passive:true});
+// wheel and trackpad: one move per push, ignoring the glide that follows it
+let sum=0,seen=0,moved=0,prev=0,lock=false;
+addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const t=performance.now(),d=e.deltaY*(e.deltaMode===1?20:e.deltaMode===2?400:1),a=Math.abs(d);
+  if(t-seen>140){lock=false;sum=0}else if(lock&&t-moved>650&&a>24&&a>prev*1.6){lock=false;sum=0}
+  seen=t;prev=a;if(lock)return;sum+=d;if(Math.abs(sum)>24){go(idx+(sum>0?1:-1));lock=true;moved=t}},{passive:false});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest&&e.target.closest('a,button')&&(e.key===' '||e.key==='Enter'))return;
+  const k=e.key,n=k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||k===' '&&!e.shiftKey?idx+1:k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'||k===' '?idx-1:k==='Home'?0:k==='End'?LAST:null;if(n!==null){e.preventDefault();go(n)}});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(setup,150)});
 setup();requestAnimationFrame(tick);
 })();
