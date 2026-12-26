@@ -63,7 +63,7 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 async function setup(){const L=innerWidth/innerHeight>1.05;if(L===land)return;land=L;ok=false;document.body.classList.toggle('land',L);
   DUR=await STORY.init(cv,{land:L,fams:FAMS,photo:'/img/beach.webp',endq:{land:['Up for','it'],port:['Up for','it']}});ok=true;STORY.frame(cur)}
 // One swipe, wheel turn or key = one stop. The story then plays to that stop at its own pace, however hard you swiped.
-const STOPS=[.545,3.15,5.1,9.95,14.75,18.3,20.3,21.7,23.1,25.7,29.75],LAST=STOPS.length-1;
+const STOPS=[.545,2.74,5.1,9.95,14.75,18.3,20.3,21.7,23.1,25.7,29.75],LAST=STOPS.length-1;
 const still=matchMedia('(prefers-reduced-motion:reduce)'),fill=document.querySelector('#bar i');
 let idx=0,vel=0,then=0;
 const go=n=>{idx=cl(n,0,LAST)};
